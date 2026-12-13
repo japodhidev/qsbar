@@ -8,7 +8,7 @@ Singleton {
     readonly property string fontFamily: "Cousine Nerd Font"
     readonly property int fontSize: 9        // font-0 = ...:size=9
 
-    readonly property int barHeight: 24      // height = 24pt / 24
+    readonly property int barHeight: 28      // height = 24pt / 24
     readonly property int barPadding: 8      // padding-left/right = 2
     readonly property int moduleMargin: 8    // module-margin = 1
     readonly property int lineSize: 3        // line-size = 3pt (underlines)

@@ -29,7 +29,7 @@ Item {
         id: current
         running: true
         // label-song = "%artist% - %title% | %album%"
-        command: ["ncmpcpp", "-q", "--current-song", "%a - %t | %b"]
+        command: ["mpc", "-f", "%artist% - %title% | %album%", "current"]
 
         stdout: StdioCollector {
             id: currentOut

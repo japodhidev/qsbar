@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import "root:/config"
-import "root:/modules"
+import "../config"
+import "../modules"
 
 // [bar/bottom]
 PanelWindow {
@@ -17,7 +17,7 @@ PanelWindow {
         right: true
     }
 
-    implicitHeight: 28
+    implicitHeight: Theme.barHeight
     color: Colors.background
     exclusionMode: ExclusionMode.Auto
 

@@ -66,7 +66,7 @@ RowLayout {
             // label-urgent-background = color3
             color: modelData.urgent ? Colors.color3 : Colors.color0
             Layout.fillHeight: true
-            implicitWidth: wsLabel.implicitWidth + Theme.workspacePadding * 5
+            implicitWidth: wsLabel.implicitWidth + Theme.workspacePadding * 4
 
             BarText {
                 id: wsLabel

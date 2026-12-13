@@ -512,6 +512,34 @@ explicitly. Workspaces are filtered by monitor name, so an output name that
 differs between the window manager and Quickshell hides them; temporarily
 removing the filter in the workspace module confirms this.
 
+**A bar is missing on one monitor (for example after turning a monitor on later)**
+A bar can only be created on a screen that Quickshell reports, and the list updates
+as screens come and go. First check what Quickshell sees:
+
+```sh
+qs -c bars ipc call screens list
+```
+
+The same listing is logged at startup and whenever the screen set changes, so
+leave Quickshell running in a terminal, apply your layout (e.g. with `arandr`),
+and watch for a `screens changed:` line. Then compare with what X reports:
+
+```sh
+xrandr --listmonitors      # the monitor list most bars/panels read
+xrandr --query             # outputs, with * marking the active mode
+xdpyinfo -ext XINERAMA     # the legacy Xinerama view of the same layout
+```
+
+| `xrandr` shows both | Quickshell shows both | Meaning |
+| --- | --- | --- |
+| yes | yes | Screens are fine; the problem is in bar placement. Check the monitor names against the filter in `shell.qml`, if you set one. |
+| yes | no | The X server lists the monitor but the Qt platform plugin does not. Run Quickshell with `QT_LOGGING_RULES="qt.qpa.screen=true"` and look at what it reports for the missing output. |
+| no | no | The output is not active in X at all. Apply the layout again, or enable it directly with `xrandr --output <name> --auto`. |
+
+If `xrandr --listmonitors` lacks the monitor but the desktop is visibly extended
+onto it, or `xdpyinfo -ext XINERAMA` disagrees with `xrandr`, the X server's own
+view is inconsistent and any bar program will be affected, not just this one.
+
 **Tray menu does not open, or opens in the wrong place**
 Make sure the first line of `shell.qml` is `//@ pragma UseQApplication`; without
 it tray menus cannot be shown. Menu placement is controlled by the last two lines

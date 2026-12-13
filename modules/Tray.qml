@@ -38,8 +38,15 @@ RowLayout {
                     trayItem.modelData.secondaryActivate();
                     return;
                 }
+
+                // display() expects coordinates relative to anchorWindow, not
+                // to this icon, so map the icon's center into the window's
+                // own coordinate space first. Anchoring at y = 0 (the
+                // window's top edge) puts the menu exactly one bar-height
+                // above the screen edge, since this window's height is
+                // Theme.barHeight.
                 const anchor = trayItem.mapToItem(null, trayItem.width / 2, 0);
-                trayItem.modelData.display(root.anchorWindow, anchor.x, -165);
+                trayItem.modelData.display(root.anchorWindow, anchor.x, 0);
             }
 
             IconImage {

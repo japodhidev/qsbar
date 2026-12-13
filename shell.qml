@@ -3,27 +3,60 @@
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import "./bars"
-import "./modules"
-import "./config"
 
 ShellRoot {
-    // polybar was launched once per output via ${env:MONITOR:}.
-    // Quickshell does the same thing with Variants: one window per screen.
-    // To pin a bar to a single output instead, replace the model with e.g.
+    id: root
+
+    // One top bar and one bottom bar per screen. Both models follow
+    // Quickshell.screens, so bars appear and disappear as screens are added
+    // or removed. To pin the bars to a single output instead, replace the
+    // model with e.g.
     //   model: Quickshell.screens.filter(s => s.name === "DP-1")
 
     Variants {
         model: Quickshell.screens
-        /*property color debugLabelColor: {
-            console.debug(JSON.stringify(Colors.resources));
-            return Colors.foreground;
-        }*/
         MainBar {}
     }
 
     Variants {
         model: Quickshell.screens
         BottomBar {}
+    }
+
+    // ---- Diagnostics -------------------------------------------------------
+    // Shows which screens Quickshell (i.e. Qt) is currently aware of:
+    //   qs -c <config-name> ipc call screens list
+    // The same listing is logged at startup and whenever the set changes.
+
+    function describeScreens(): string {
+        const screens = Quickshell.screens;
+        let out = screens.length + " screen(s)";
+
+        for (let i = 0; i < screens.length; i++) {
+            const s = screens[i];
+            out += "\n  " + s.name + ": " + s.width + "x" + s.height + "+" + s.x + "+" + s.y;
+        }
+
+        return out;
+    }
+
+    Component.onCompleted: console.log("screens at startup: " + root.describeScreens())
+
+    Connections {
+        target: Quickshell
+
+        function onScreensChanged() {
+            console.log("screens changed: " + root.describeScreens());
+        }
+    }
+
+    IpcHandler {
+        target: "screens"
+
+        function list(): string {
+            return root.describeScreens();
+        }
     }
 }

@@ -17,7 +17,7 @@ PanelWindow {
         right: true
     }
 
-    implicitHeight: 28
+    implicitHeight: Theme.barHeight
     color: Colors.background
 
     // polybar reserves space for the bar by default; ExclusionMode.Auto derives
